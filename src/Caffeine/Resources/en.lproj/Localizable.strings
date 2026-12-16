@@ -43,3 +43,8 @@
 /* System messages */
 "Caffeine prevents sleep" = "Caffeine prevents sleep";
 
+
+/* Login items */
+"Launch at Login" = "Launch at Login";
+"Unable to change launch at login" = "Unable to change launch at login";
+"OK" = "OK";

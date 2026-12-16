@@ -23,6 +23,7 @@ jobs:
           test -f "$APP/Contents/Resources/el.lproj/Localizable.strings"
           test -f "$APP/Contents/Resources/el.lproj/Accessibility.strings"
           lipo "$APP/Contents/MacOS/Caffeine" -verify_arch arm64 x86_64
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist")" = "13.0"
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           ditto -c -k --sequesterRsrc --keepParent "$APP" Caffeine-Greek-universal.zip
@@ -34,5 +35,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v1.6.4-el.${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" Caffeine-Greek-universal.zip --target "$GITHUB_SHA" --title "Caffeine 1.6.4 Greek Edition (build ${GITHUB_RUN_NUMBER})" --notes "Greek localization and launch at login. Universal Intel/Apple Silicon build. Ad-hoc signed, not notarized. macOS 14.6 or newer. This is a community fork." --prerelease
+          TAG="v1.6.4-el-ventura.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" Caffeine-Greek-universal.zip --target "$GITHUB_SHA" --title "Caffeine 1.6.4 Greek Edition – Ventura (build ${GITHUB_RUN_NUMBER})" --notes "Greek localization and launch at login. Universal Intel/Apple Silicon build. Ad-hoc signed, not notarized. macOS 13 Ventura or newer. This is a community fork." --prerelease

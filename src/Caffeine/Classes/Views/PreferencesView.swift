@@ -133,7 +133,11 @@ struct PreferencesView: View {
     }
 }
 
-#Preview {
-    PreferencesView(viewModel: CaffeineViewModel())
-        .environment(\.locale, .init(identifier: "en"))
+#if DEBUG
+struct PreferencesView_Previews: PreviewProvider {
+    static var previews: some View {
+        PreferencesView(viewModel: CaffeineViewModel())
+            .environment(\.locale, .init(identifier: "en"))
+    }
 }
+#endif

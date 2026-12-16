@@ -7,6 +7,7 @@
 
 import Cocoa
 import Combine
+import ServiceManagement
 import Sparkle
 import SwiftUI
 
@@ -165,6 +166,19 @@ class MenuBarController: NSObject {
 
         menu.addItem(NSMenuItem.separator())
 
+        // Launch at login (independent of activation at launch)
+        let loginItem = NSMenuItem(
+            title: String(localized: "Launch at Login"),
+            action: #selector(toggleLaunchAtLogin(_:)),
+            keyEquivalent: ""
+        )
+        loginItem.target = self
+        let loginStatus = SMAppService.mainApp.status
+        loginItem.state = loginStatus == .enabled ? .on : (loginStatus == .requiresApproval ? .mixed : .off)
+        loginItem.setAccessibilityIdentifier("MenuBarController.launchAtLoginMenuItem")
+        menu.addItem(loginItem)
+        menu.addItem(NSMenuItem.separator())
+
         // Preferences
         let prefsItem = NSMenuItem(
             title: String(localized: "Preferences..."),
@@ -210,6 +224,33 @@ class MenuBarController: NSObject {
         self.statusItem?.menu = menu
         self.statusItem?.button?.performClick(nil)
         self.statusItem?.menu = nil
+    }
+
+    @objc
+    private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
+        let service = SMAppService.mainApp
+        do {
+            switch service.status {
+            case .enabled:
+                try service.unregister()
+            case .requiresApproval:
+                SMAppService.openSystemSettingsLoginItems()
+            default:
+                try service.register()
+                if service.status == .requiresApproval {
+                    SMAppService.openSystemSettingsLoginItems()
+                }
+            }
+        } catch {
+            let alert = NSAlert()
+            alert.messageText = String(localized: "Unable to change launch at login")
+            alert.informativeText = error.localizedDescription
+            alert.addButton(withTitle: String(localized: "OK"))
+            NSApp.activate(ignoringOtherApps: true)
+            alert.runModal()
+        }
+        let status = service.status
+        sender.state = status == .enabled ? .on : (status == .requiresApproval ? .mixed : .off)
     }
 
     @objc

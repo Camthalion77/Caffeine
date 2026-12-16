@@ -22,7 +22,7 @@ jobs:
           APP=build/Build/Products/Release/Caffeine.app
           test -f "$APP/Contents/Resources/el.lproj/Localizable.strings"
           test -f "$APP/Contents/Resources/el.lproj/Accessibility.strings"
-          lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/Caffeine"
+          lipo "$APP/Contents/MacOS/Caffeine" -verify_arch arm64 x86_64
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep --strict "$APP"
           ditto -c -k --sequesterRsrc --keepParent "$APP" Caffeine-Greek-universal.zip

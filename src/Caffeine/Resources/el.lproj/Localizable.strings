@@ -1,0 +1,50 @@
+/* Activation durations */
+"1 minute" = "1 λεπτό";
+"5 minutes" = "5 λεπτά";
+"10 minutes" = "10 λεπτά";
+"15 minutes" = "15 λεπτά";
+"30 minutes" = "30 λεπτά";
+"1 hour" = "1 ώρα";
+"2 hours" = "2 ώρες";
+"5 hours" = "5 ώρες";
+"Indefinitely" = "Επ’ αόριστον";
+
+/* Status messages */
+"Caffeine is active" = "Το Caffeine είναι ενεργό";
+"%d minutes" = "%d λεπτά";
+"%d seconds" = "%d δευτερόλεπτα";
+
+/* Menu items */
+"Check for Updates..." = "Έλεγχος για ενημερώσεις…";
+"Preferences..." = "Ρυθμίσεις…";
+"About Caffeine" = "Σχετικά με το Caffeine";
+"Quit" = "Έξοδος";
+
+/* Preferences instructions */
+"Caffeine is now running. You can find its icon in the right side of your menu bar. Click it to disable automatic sleep, click it again to enable automatic sleep." = "Το Caffeine εκτελείται πλέον. Θα βρείτε το εικονίδιό του στη δεξιά πλευρά της γραμμής μενού. Κάντε κλικ για να αποτρέψετε την αυτόματη μετάβαση σε ύπνο και ξανά για να την επιτρέψετε.";
+"Right-click (or ⌃-click) the menu bar icon to show the Caffeine menu." = "Κάντε δεξί κλικ (ή ⌃-κλικ) στο εικονίδιο της γραμμής μενού για να εμφανίσετε το μενού του Caffeine.";
+
+/* Preferences labels */
+"Default duration:" = "Προεπιλεγμένη διάρκεια:";
+"Activate when starting Caffeine" = "Ενεργοποίηση κατά την εκκίνηση του Caffeine";
+"Deactivate when device goes to sleep manually" = "Απενεργοποίηση όταν ο υπολογιστής τίθεται χειροκίνητα σε ύπνο";
+"Show this message when starting Caffeine" = "Εμφάνιση αυτού του μηνύματος κατά την εκκίνηση του Caffeine";
+"Keep apps active" = "Διατήρηση εφαρμογών σε ενεργή κατάσταση";
+"Prevents apps from becoming inactive and the screen saver from starting." = "Αποτρέπει την αδράνεια των εφαρμογών και την έναρξη της προφύλαξης οθόνης.";
+"Close" = "Κλείσιμο";
+
+/* Menu additions */
+"Activate for" = "Ενεργοποίηση για";
+"Welcome to Caffeine" = "Καλώς ήρθατε στο Caffeine";
+
+/* About credits */
+"© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nΠηγαίος κώδικας:\nhttps://github.caffeine-app.net";
+
+/* System messages */
+"Caffeine prevents sleep" = "Το Caffeine αποτρέπει τη μετάβαση σε ύπνο";
+
+
+/* Login items */
+"Launch at Login" = "Εκκίνηση κατά τη σύνδεση";
+"Unable to change launch at login" = "Δεν ήταν δυνατή η αλλαγή της αυτόματης εκκίνησης";
+"OK" = "Εντάξει";
